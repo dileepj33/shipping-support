@@ -1,0 +1,26 @@
+[project]
+name = "shipping-support"
+version = "0.1.0"
+description = "Slack app that creates Jira tickets for shipping support requests"
+readme = "README.md"
+authors = [
+    { name = "dileepj33", email = "dkasimalla@j33.ai" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "python-dotenv>=1.2.3",
+    "requests>=2.32",
+    "slack-bolt>=1.30.0",
+]
+
+[project.scripts]
+shipping-support = "shipping_support.main:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
